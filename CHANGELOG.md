@@ -20,7 +20,7 @@ All notable changes to this project should be documented in this file.
 - real snake-game generation scenario is now validated through the project toolchain itself
 - `background_execute` now normalizes Windows `cmd /c ...` and `cmd.exe /c ...` inputs so agent callers do not hit double-wrapped shell behavior
 - the mass-stress harness now uses direct UTF-8 process pipes instead of `cmd.exe` redirection wrappers for burst/stateful flows
-## [v2.1] - 2026-03-23
+## [v1.0.0] - 2026-03-23
 
 ### Added
 
@@ -48,7 +48,7 @@ All notable changes to this project should be documented in this file.
 - `101/101` registered tools exercised at least once across the final validation batches
 - current known validated Windows CLI build has no known soft-failure cases
 
-## [v1.0] - 2026-03-22
+## Pre-release Baseline - 2026-03-22
 
 ### Initial baseline
 

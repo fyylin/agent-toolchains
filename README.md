@@ -1,6 +1,6 @@
 # Agent Toolchains
 
-**Version**: v2.1  
+**Version**: v1.0.0  
 **Last Updated**: 2026-03-24  
 **Status**: Open-source release prep is complete; the current phase continues quality iteration for integration and verifiability.
 
