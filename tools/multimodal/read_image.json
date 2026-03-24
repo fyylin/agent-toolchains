@@ -1,0 +1,64 @@
+{
+  "name": "read_image",
+  "description": "读取图像文件信息，返回 base64 编码供 LLM 直接识别",
+  "category": "multimodal",
+  "version": "1.0.0",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "图像文件路径"
+      },
+      "return_base64": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否返回 base64 编码（供 LLM 识别）"
+      },
+      "extract_metadata": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否提取图像元数据"
+      }
+    },
+    "required": ["path"]
+  },
+  "returns": {
+    "type": "object",
+    "properties": {
+      "width": {"type": "integer"},
+      "height": {"type": "integer"},
+      "format": {"type": "string"},
+      "size": {"type": "integer"},
+      "base64": {"type": "string", "description": "base64 编码的图像数据"},
+      "mime_type": {"type": "string"}
+    }
+  },
+  "errors": [
+    {
+      "code": "IMAGE_NOT_FOUND",
+      "description": "图像文件不存在"
+    },
+    {
+      "code": "INVALID_IMAGE",
+      "description": "无效的图像格式"
+    }
+  ],
+  "examples": [
+    {
+      "description": "读取图像供 LLM 识别",
+      "params": {
+        "path": "screenshot.png",
+        "return_base64": true
+      },
+      "result": {
+        "width": 1920,
+        "height": 1080,
+        "format": "png",
+        "size": 524288,
+        "base64": "iVBORw0KGgoAAAANSUhEUgAA...",
+        "mime_type": "image/png"
+      }
+    }
+  ]
+}

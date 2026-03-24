@@ -1,0 +1,97 @@
+{
+  "name": "write_file",
+  "description": "写入内容到文件，支持创建新文件或覆盖现有文件",
+  "category": "filesystem",
+  "version": "1.0.0",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "文件路径（支持绝对路径和相对路径）"
+      },
+      "content": {
+        "type": "string",
+        "description": "要写入的文件内容"
+      },
+      "encoding": {
+        "type": "string",
+        "enum": ["utf-8", "gbk", "ascii"],
+        "default": "utf-8",
+        "description": "文件编码格式"
+      },
+      "create_dirs": {
+        "type": "boolean",
+        "default": true,
+        "description": "如果目录不存在，是否自动创建"
+      },
+      "append": {
+        "type": "boolean",
+        "default": false,
+        "description": "是否追加到文件末尾（false 表示覆盖）"
+      }
+    },
+    "required": ["path", "content"]
+  },
+  "returns": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "写入的文件路径"
+      },
+      "size": {
+        "type": "integer",
+        "description": "写入的字节数"
+      },
+      "created": {
+        "type": "boolean",
+        "description": "是否创建了新文件"
+      }
+    }
+  },
+  "errors": [
+    {
+      "code": "PERMISSION_DENIED",
+      "description": "无权限写入文件",
+      "solution": "检查文件权限，或使用管理员权限运行"
+    },
+    {
+      "code": "DISK_FULL",
+      "description": "磁盘空间不足",
+      "solution": "清理磁盘空间后重试"
+    },
+    {
+      "code": "PATH_TOO_LONG",
+      "description": "路径超过系统限制",
+      "solution": "使用更短的路径"
+    }
+  ],
+  "examples": [
+    {
+      "description": "创建新文件",
+      "params": {
+        "path": "/tmp/output.txt",
+        "content": "Hello World"
+      },
+      "result": {
+        "path": "/tmp/output.txt",
+        "size": 11,
+        "created": true
+      }
+    },
+    {
+      "description": "追加内容到文件",
+      "params": {
+        "path": "/var/log/app.log",
+        "content": "[INFO] Application started\n",
+        "append": true
+      },
+      "result": {
+        "path": "/var/log/app.log",
+        "size": 28,
+        "created": false
+      }
+    }
+  ]
+}

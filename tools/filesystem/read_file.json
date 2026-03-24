@@ -1,0 +1,99 @@
+{
+  "name": "read_file",
+  "description": "读取文件内容，支持多种编码格式（UTF-8、GBK、ASCII）",
+  "category": "filesystem",
+  "version": "1.0.0",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "文件路径（支持绝对路径和相对路径）"
+      },
+      "encoding": {
+        "type": "string",
+        "enum": ["utf-8", "gbk", "ascii", "auto"],
+        "default": "utf-8",
+        "description": "文件编码格式，auto 表示自动检测"
+      },
+      "max_size_mb": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1024,
+        "default": 10,
+        "description": "最大读取文件大小（MB），超过此大小将返回错误"
+      }
+    },
+    "required": ["path"]
+  },
+  "returns": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "type": "string",
+        "description": "文件内容"
+      },
+      "size": {
+        "type": "integer",
+        "description": "文件大小（字节）"
+      },
+      "encoding": {
+        "type": "string",
+        "description": "实际使用的编码格式"
+      },
+      "lines": {
+        "type": "integer",
+        "description": "文件行数"
+      }
+    }
+  },
+  "errors": [
+    {
+      "code": "FILE_NOT_FOUND",
+      "description": "文件不存在",
+      "solution": "检查路径是否正确，使用 list_dir 查看目录内容"
+    },
+    {
+      "code": "PERMISSION_DENIED",
+      "description": "无权限读取文件",
+      "solution": "检查文件权限，或使用管理员权限运行"
+    },
+    {
+      "code": "FILE_TOO_LARGE",
+      "description": "文件超过最大限制",
+      "solution": "增加 max_size_mb 参数值"
+    },
+    {
+      "code": "ENCODING_ERROR",
+      "description": "编码格式不匹配或无法解码",
+      "solution": "尝试其他编码格式或使用 auto 自动检测"
+    }
+  ],
+  "examples": [
+    {
+      "description": "读取 UTF-8 文本文件",
+      "params": {
+        "path": "/tmp/config.txt"
+      },
+      "result": {
+        "content": "server_port=8080\nlog_level=info",
+        "size": 32,
+        "encoding": "utf-8",
+        "lines": 2
+      }
+    },
+    {
+      "description": "读取 GBK 编码的中文文件",
+      "params": {
+        "path": "C:\\data\\中文.txt",
+        "encoding": "gbk"
+      },
+      "result": {
+        "content": "这是中文内容",
+        "size": 18,
+        "encoding": "gbk",
+        "lines": 1
+      }
+    }
+  ]
+}

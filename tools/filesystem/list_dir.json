@@ -1,0 +1,102 @@
+{
+  "name": "list_dir",
+  "description": "列出目录内容，支持递归和模式匹配",
+  "category": "filesystem",
+  "version": "1.0.0",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "目录路径"
+      },
+      "recursive": {
+        "type": "boolean",
+        "default": false,
+        "description": "是否递归列出子目录"
+      },
+      "pattern": {
+        "type": "string",
+        "description": "文件名模式（glob），如 *.txt"
+      },
+      "include_hidden": {
+        "type": "boolean",
+        "default": false,
+        "description": "是否包含隐藏文件"
+      },
+      "max_depth": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "description": "递归最大深度"
+      }
+    },
+    "required": ["path"]
+  },
+  "returns": {
+    "type": "object",
+    "properties": {
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "path": {"type": "string"},
+            "size": {"type": "integer"},
+            "is_dir": {"type": "boolean"},
+            "modified_time": {"type": "integer"},
+            "permissions": {"type": "string"}
+          }
+        }
+      },
+      "total_count": {"type": "integer"},
+      "total_size": {"type": "integer"}
+    }
+  },
+  "errors": [
+    {
+      "code": "DIR_NOT_FOUND",
+      "description": "目录不存在"
+    },
+    {
+      "code": "PERMISSION_DENIED",
+      "description": "无权限访问目录"
+    }
+  ],
+  "examples": [
+    {
+      "description": "列出目录文件",
+      "params": {
+        "path": "/home/user/documents"
+      },
+      "result": {
+        "files": [
+          {
+            "name": "report.pdf",
+            "path": "/home/user/documents/report.pdf",
+            "size": 1048576,
+            "is_dir": false,
+            "modified_time": 1711180800,
+            "permissions": "rw-r--r--"
+          }
+        ],
+        "total_count": 1,
+        "total_size": 1048576
+      }
+    },
+    {
+      "description": "递归列出所有 Python 文件",
+      "params": {
+        "path": "/home/user/project",
+        "recursive": true,
+        "pattern": "*.py"
+      },
+      "result": {
+        "files": [],
+        "total_count": 15,
+        "total_size": 52428
+      }
+    }
+  ]
+}

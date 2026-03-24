@@ -1,0 +1,31 @@
+# 构建目录
+build/
+cmake-build-*/
+
+# 可选本地第三方依赖快照
+external/googletest-main/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 编译产物
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+
+# 测试
+Testing/
+CTestTestfile.cmake
+
+# 其他
+.DS_Store
+*.log

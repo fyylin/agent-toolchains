@@ -1,0 +1,65 @@
+{
+  "name": "get_sysinfo",
+  "description": "获取系统信息，包括操作系统、架构、CPU、内存等",
+  "category": "system",
+  "version": "1.0.0",
+  "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "returns": {
+    "type": "object",
+    "properties": {
+      "os": {
+        "type": "string",
+        "description": "操作系统名称（Windows/Linux/macOS）"
+      },
+      "os_version": {
+        "type": "string",
+        "description": "操作系统版本"
+      },
+      "arch": {
+        "type": "string",
+        "description": "系统架构（x64/arm64/x86）"
+      },
+      "cpu_count": {
+        "type": "integer",
+        "description": "CPU 核心数"
+      },
+      "cpu_model": {
+        "type": "string",
+        "description": "CPU 型号"
+      },
+      "memory_total_mb": {
+        "type": "integer",
+        "description": "总内存（MB）"
+      },
+      "memory_available_mb": {
+        "type": "integer",
+        "description": "可用内存（MB）"
+      },
+      "hostname": {
+        "type": "string",
+        "description": "主机名"
+      }
+    }
+  },
+  "errors": [],
+  "examples": [
+    {
+      "description": "获取系统信息",
+      "params": {},
+      "result": {
+        "os": "Windows",
+        "os_version": "11 Home China 10.0.22631",
+        "arch": "x64",
+        "cpu_count": 8,
+        "cpu_model": "Intel Core i7-9700K",
+        "memory_total_mb": 16384,
+        "memory_available_mb": 8192,
+        "hostname": "DESKTOP-ABC123"
+      }
+    }
+  ]
+}
