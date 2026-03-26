@@ -583,8 +583,9 @@ int main(int argc, char* argv[]) {
                           std::string("tool --list regression failed: ") + command_result.output)) {
             return 1;
         }
-        if (!require_true(command_result.output.rfind("可用工具 (", 0) == 0,
-                          std::string("tool --list header did not preserve expected Chinese text: ") + command_result.output)) {
+        if (!require_true(command_result.output.find("read_file") != std::string::npos &&
+                          command_result.output.find("execute_shell") != std::string::npos,
+                          std::string("tool --list output did not contain expected tool names: ") + command_result.output)) {
             return 1;
         }
     }

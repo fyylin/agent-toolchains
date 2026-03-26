@@ -55,6 +55,7 @@ if(WIN32)
     target_link_libraries(toolchains_core PRIVATE shlwapi)
 elseif(UNIX)
     find_package(OpenSSL REQUIRED)
+    find_package(LibArchive REQUIRED)
     target_link_libraries(toolchains_core PRIVATE OpenSSL::SSL OpenSSL::Crypto pthread dl)
 endif()
 
@@ -135,6 +136,9 @@ add_library(toolchains_tools
 )
 
 target_link_libraries(toolchains_tools PUBLIC toolchains_core)
+if(NOT WIN32)
+    target_link_libraries(toolchains_tools PRIVATE LibArchive::LibArchive)
+endif()
 
 if(MSVC)
     set(CMAKE_IGNORE_PATH "D:/APP/msys2" "D:/APP/msys2/ucrt64")

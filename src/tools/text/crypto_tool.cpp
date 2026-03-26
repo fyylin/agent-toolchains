@@ -1,13 +1,16 @@
 #include "tools/text/crypto_tool.hpp"
 #include <fstream>
-#include <sstream>
 #include <iomanip>
+#include <sstream>
+#include <vector>
 
 #ifdef _WIN32
 #include <windows.h>
 #include <wincrypt.h>
 #pragma comment(lib, "crypt32.lib")
 #else
+#include <openssl/bio.h>
+#include <openssl/buffer.h>
 #include <openssl/evp.h>
 #endif
 
@@ -223,20 +226,33 @@ ToolResult Base64DecodeTool::execute(const json& params) {
 
     return ToolResult::success_result({{"decoded", result}});
 #else
+    if (text.empty()) {
+        return ToolResult::success_result({{"decoded", ""}});
+    }
+
     BIO* b64 = BIO_new(BIO_f_base64());
-    BIO* bio = BIO_new_mem_buf(text.c_str(), text.length());
+    BIO* bio = BIO_new_mem_buf(text.c_str(), static_cast<int>(text.length()));
+    if (b64 == nullptr || bio == nullptr) {
+        if (b64 != nullptr) {
+            BIO_free(b64);
+        }
+        if (bio != nullptr) {
+            BIO_free(bio);
+        }
+        return ToolResult::error_result("DECODE_ERROR", "failed to initialize OpenSSL BIO");
+    }
     bio = BIO_push(b64, bio);
     BIO_set_flags(bio, BIO_FLAGS_BASE64_NO_NL);
 
-    char buffer[text.length()];
-    int len = BIO_read(bio, buffer, text.length());
+    std::vector<char> buffer(text.length());
+    int len = BIO_read(bio, buffer.data(), static_cast<int>(buffer.size()));
     BIO_free_all(bio);
 
     if (len < 0) {
-        return ToolResult::error_result("DECODE_ERROR", "解码失败");
+        return ToolResult::error_result("DECODE_ERROR", "failed to decode base64");
     }
 
-    return ToolResult::success_result({{"decoded", std::string(buffer, len)}});
+    return ToolResult::success_result({{"decoded", std::string(buffer.data(), static_cast<size_t>(len))}});
 #endif
 }
 
